@@ -8,7 +8,7 @@ Feel free to create issue and comment issue under github when you found any issu
 
 # Contribute Your Work
 
-Pulsar follow up the standard fork/pull model. 
+Eagle follow up the standard fork/pull model. 
 
 * Raise an issue on GitHub, describing the feature/enhancement/bug
 * Discuss with others in issue comments, make sure the proposed changes fit in with what others are doing and have planned for the project
@@ -19,9 +19,5 @@ Pulsar follow up the standard fork/pull model.
 * Committer will review in terms of correctness, performance, design, coding style, test coverage
 * Discuss and revise if necessary
 * Finally commit merge code into main branch
-
-# Wish List
-
-* Eagle Docker Image
 
 Look forward for your contribution!!!
