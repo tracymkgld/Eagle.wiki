@@ -8,5 +8,5 @@
 * [Hemanth Dendukuri](https://github.com/hdendukuri)
 * [Arun Manoharan](https://github.com/armanoharan)
 
-# How to become contributor?
+# Want to become contributor?
 Please refer to [How to Contribute](https://github.com/eBay/Eagle/wiki/How-to-Contribute)
