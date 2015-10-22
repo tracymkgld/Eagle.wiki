@@ -1,4 +1,12 @@
 Eagle currently use github manage the sourcecode, issues. And use the [github wiki](https://github.com/eBay/Eagle/wiki) and [project site](http://goeagle.io/docs) manages the documents.
+* Github: [https://github.com/eBay/Eagle](https://github.com/eBay/Eagle)
+* Documentation: [http://goeagle.io/docs](http://goeagle.io/docs)
+
+# Build Status
+
+| Branch                                              | Status                                              |
+| --------------------------------------------------- |:----------------------------------------------------:|
+| [master](https://github.com/eBay/Eagle/tree/master)|![master-status](https://travis-ci.org/eBay/Eagle.svg?branch=master)|
 
 # General discussion
 Eagle is now applying for Apache Incubation [https://wiki.apache.org/incubator/EagleProposal](https://wiki.apache.org/incubator/EagleProposal), once Eagle finally becomes an apache incubation project, please use apache mail list user@eagle.apache.org for general discussion, before that please use github issues [https://github.com/eBay/Eagle/issues](https://github.com/eBay/Eagle/issues)
