@@ -70,7 +70,7 @@ The steps of metric collector are:
 
 ### Hive Log Metric Offline Collector  
 The steps of metric collector are similar to HDFS metric collector:    
-1. Get Hive Job Data from JobRunningSpout
+1. Get Hive Job Data from JobRunningSpout  
 2. Counting on hive job launched by each user per minute  
 3. Flush certain user's last minute log count metrics when next minute log arrived  
 4. Rollup to Hourly, Daily's log count metric of each user and persist in eagle storage  
