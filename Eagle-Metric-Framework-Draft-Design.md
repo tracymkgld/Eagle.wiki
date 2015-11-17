@@ -24,15 +24,21 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`void emit(List<Metric> list);`  
 `}`  
 
-### MetricManager
-`public class MetricManager { `  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`void register(String name, MetricReport report);`  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`void unregister(String name);`  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`MetricReportor getRegisteredReportor(MetricReportorType type);`  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`void emit(List<Metric> list);`  
-`}`  
-
 ### MetricReportorFactory
 `public class MetricReportorFactory { `  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`public MetricReportor static getReportor(MetricReportorType type,                   String ... args);`  
 `}`  
+
+
+### MetricManager
+`public class MetricManager { `  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`void register(String name, MetricReport report);`  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`MetricReportor getRegisteredReportor(MetricReportorType type);`  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`void emit(List<Metric> list);`  
+`}`  
+
+## [EAGLE-6] (https://issues.apache.org/jira/browse/EAGLE-6) 
+
+
+
+
