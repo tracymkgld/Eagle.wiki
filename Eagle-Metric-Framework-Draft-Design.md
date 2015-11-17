@@ -1,8 +1,8 @@
 # Eagle Metric Framework Draft Design
 
 ## User Case
-[EAGLE-6] (https://issues.apache.org/jira/browse/EAGLE-6)  
-[EAGLE-24] (https://issues.apache.org/jira/browse/EAGLE-24)  
+[EAGLE-6] (https://issues.apache.org/jira/browse/EAGLE-6) (watch message process backlog in Eagle UI)  
+[EAGLE-24] (https://issues.apache.org/jira/browse/EAGLE-24) (Load skew issue when partition by user)
 
 ## Metric Framework General Design
 
