@@ -34,5 +34,5 @@
 
 ### MetricReportorFactory
 `public class MetricReportorFactory { `  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`public MetricReportor static getMetricReportor(MetricReportorType type, String ... args);`  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`public MetricReportor static getReportor(MetricReportorType type,                   String ... args);`  
 `}`  
