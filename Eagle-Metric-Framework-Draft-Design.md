@@ -19,6 +19,22 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`protected final AtomicDouble value;`  
 `}`  
 
+### Metric
+`public abstract class Metric implements MetricOperator {`  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`protected final long timestamp;`  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`protected final Map<String, String> dimensions;`  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`protected final String metricName;`  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`protected final AtomicDouble value;`  
+`}`  
+
+### Counting Metric
+`public class CountingMetric extends Metric {`  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`@Override`  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`public double update(double delta) {`  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`return value.addAndGet(delta);`  
+&nbsp;&nbsp;&nbsp;&nbsp;`}`      
+`}`  
+
 ### MetricReportor  
 `public interface MetricReport { `  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`void emit(List<Metric> list);`  
@@ -39,7 +55,7 @@
 
 ## [EAGLE-6] (https://issues.apache.org/jira/browse/EAGLE-6) Metric Collector  
 
-To generate the gap, we should  
+The steps of generate & store gap metric are  
 1. Get current consumed offset from zookeeper using CuratorFramework  
 &nbsp;&nbsp;&nbsp;&nbsp;zknodes: /consumers/hdfs_audit_log/eagle.hdfsaudit.consumer/partition_0  
 2. Get total offset of kafka topic using kafka-run-class.sh  
@@ -51,3 +67,6 @@ To generate the gap, we should
 &nbsp;&nbsp;&nbsp;&nbsp;(EagleServiceMetricReportor receive Metric, convert to GenericMetricEntity and flush  
 &nbsp;&nbsp;&nbsp;&nbsp;Flush may be done at a fixed interval or a threashold metric count reached)  
 5. send the gap metric to EagleManager  
+
+## [EAGLE-24] (https://issues.apache.org/jira/browse/EAGLE-6) Metric Collector  
+
