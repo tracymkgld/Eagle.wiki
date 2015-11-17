@@ -44,8 +44,9 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`void emit(List<Metric> list);`  
 `}`  
 
-## [EAGLE-6] (https://issues.apache.org/jira/browse/EAGLE-6) Metric Collector  
+## [EAGLE-6] (https://issues.apache.org/jira/browse/EAGLE-6) 
 
+### Metric Collector  
 The steps of generate & store gap metric are  
 1. Get current consumed offset from zookeeper using CuratorFramework  
 &nbsp;&nbsp;&nbsp;&nbsp;zknodes: /consumers/hdfs_audit_log/eagle.hdfsaudit.consumer/partition_0  
