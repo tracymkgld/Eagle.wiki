@@ -46,6 +46,6 @@ To generate the gap, we should
 &nbsp;&nbsp;&nbsp;&nbsp;(bin/kafka-run-class.sh kafka.tools.GetOffsetShell --broker-list xxx --topic xxx--time -1)  
 &nbsp;&nbsp;&nbsp;&nbsp;ssh to host, exec shell and get output  
 &nbsp;&nbsp;&nbsp;&nbsp;A good ssh library under apache license 2.0: [SSHJ](https://github.com/hierynomus/sshj)  
-3. Calculate the gap metrics
+3. Calculate the gap metrics  
 4. create a EagleServiceMetricReportor instance, register it into MetricManager  
 &nbsp;&nbsp;&nbsp;&nbsp;EagleServiceMetricReportor receive Metric List, convert to GenericMetricEntity and flush 5. send the gap metric to EagleManager  
