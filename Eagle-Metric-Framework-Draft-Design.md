@@ -19,15 +19,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`protected final AtomicDouble value;`  
 `}`  
 
-### Metric
-`public abstract class Metric implements MetricOperator {`  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`protected final long timestamp;`  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`protected final Map<String, String> dimensions;`  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`protected final String metricName;`  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`protected final AtomicDouble value;`  
-`}`  
-
-### Counting Metric
+### CountingMetric
 `public class CountingMetric extends Metric {`  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`@Override`  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`public double update(double delta) {`  
@@ -44,7 +36,6 @@
 `public class MetricReportorFactory { `  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`public MetricReportor static getReportor(MetricReportorType type,                   String ... args);`  
 `}`  
-
 
 ### MetricManager
 `public class MetricManager { `  
