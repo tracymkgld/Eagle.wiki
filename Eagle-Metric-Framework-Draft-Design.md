@@ -37,7 +37,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`void emit(List<Metric> list);`  
 `}`  
 
-## [EAGLE-6] (https://issues.apache.org/jira/browse/EAGLE-6) 
+## [EAGLE-6] (https://issues.apache.org/jira/browse/EAGLE-6) Metric Collector  
 
 To generate the gap, we should  
 1. Get current consumed offset from zookeeper using CuratorFramework  
@@ -48,5 +48,6 @@ To generate the gap, we should
 &nbsp;&nbsp;&nbsp;&nbsp;A good ssh library under apache license 2.0: [SSHJ](https://github.com/hierynomus/sshj)  
 3. Calculate the gap metrics  
 4. create a EagleServiceMetricReportor instance, register it into MetricManager  
-&nbsp;&nbsp;&nbsp;&nbsp;EagleServiceMetricReportor receive Metric, convert to GenericMetricEntity and flush    
+&nbsp;&nbsp;&nbsp;&nbsp;EagleServiceMetricReportor receive Metric, convert to GenericMetricEntity and flush  
+&nbsp;&nbsp;&nbsp;&nbsp;Flush may be done at a fixed interval or a threashold metric count reached  
 5. send the gap metric to EagleManager  
