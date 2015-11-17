@@ -78,6 +78,7 @@ The steps of metric collector are similar to HDFS metric collector:
 ### Online partition based on pre-calculated user distribution metrics  
 1. The algorithm we intend to use: [Greedy](https://en.wikipedia.org/wiki/Partition_problem#The_greedy_algorithm)  
 2. when start the hdfs topology, we should we should config which day's user distribution metrics the hdfs  topology should based on  
+3. When a new user, which didn't appear in the previous route table, we can use default partition(evenly hashing)   
   
 ## Depoloyment of Metric Collecting tools  
 EAGLE-6's online metric monitoring & EAGLE-24's offline metric collecting can run in one metric topology  
