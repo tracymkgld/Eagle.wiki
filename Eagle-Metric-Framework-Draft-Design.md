@@ -39,6 +39,13 @@
 
 ## [EAGLE-6] (https://issues.apache.org/jira/browse/EAGLE-6) 
 
-
-
-
+To generate the gap, we should  
+1. Get current consumed offset from zookeeper using CuratorFramework  
+&nbsp;&nbsp;&nbsp;&nbsp;zknodes: /consumers/hdfs_audit_log/eagle.hdfsaudit.consumer/partition_0  
+2. Get total offset of kafka topic using kafka-run-class.sh  
+&nbsp;&nbsp;&nbsp;&nbsp;command: bin/kafka-run-class.sh kafka.tools.GetOffsetShell --broker-list xxxx --topic xxx--time -1  
+&nbsp;&nbsp;&nbsp;&nbsp;ssh to host, exec shell and get output  
+&nbsp;&nbsp;&nbsp;&nbsp;A good ssh library under apache license 2.0: [SSHJ](https://github.com/hierynomus/sshj)  
+3. Calculate the gap metrics
+4. create a EagleServiceMetricReportor instance, register it into MetricManager  
+&nbsp;&nbsp;&nbsp;&nbsp;EagleServiceMetricReportor receive Metric List, convert to GenericMetricEntity and flush 5. send the gap metric to EagleManager  
