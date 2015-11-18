@@ -1,7 +1,7 @@
 # Eagle Metric Framework Draft Design
 
 ## User Case
-[EAGLE-6] (https://issues.apache.org/jira/browse/EAGLE-6) (watch message process backlog in Eagle UI)  
+[EAGLE-2] (https://issues.apache.org/jira/browse/EAGLE-2) (watch message process backlog in Eagle UI)  
 [EAGLE-24] (https://issues.apache.org/jira/browse/EAGLE-24) (Load skew issue when partition by user)
 
 ## Metric Framework General Design
@@ -44,7 +44,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`void emit(List<Metric> list);`  
 `}`  
 
-## [EAGLE-6] (https://issues.apache.org/jira/browse/EAGLE-6) 
+## [EAGLE-2] (https://issues.apache.org/jira/browse/EAGLE-2) 
 
 ### Metric Collector  
 The steps of generate & store gap metric are  
