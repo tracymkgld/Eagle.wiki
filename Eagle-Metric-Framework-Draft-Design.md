@@ -23,24 +23,24 @@
 `public class CountingMetric extends Metric {`  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`@Override`  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`public double update(double delta) {`  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`return value.addAndGet(delta);`  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`return value.addAndGet(delta);`  
 &nbsp;&nbsp;&nbsp;&nbsp;`}`      
 `}`  
 
-### MetricReportor  
+### MetricReport  
 `public interface MetricReport { `  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`void emit(List<Metric> list);`  
 `}`  
 
-### MetricReportorFactory
-`public class MetricReportorFactory { `  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`public MetricReportor static getReportor(MetricReportorType type,                   String ... args);`  
+### MetricReportFactory
+`public class MetricReportFactory { `  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`public MetricReport static getReportor(MetricReportType type,                   String ... args);`  
 `}`  
 
 ### MetricManager
 `public class MetricManager { `  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`void register(String name, MetricReport report);`  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Map<String, MetricReportor> getRegisteredReportors();`  
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Map<String, MetricReport> getRegisteredReports();`  
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`void emit(List<Metric> list);`  
 `}`  
 
@@ -50,13 +50,10 @@
 The steps of generate & store gap metric are  
 1. Get current consumed offset from zookeeper using CuratorFramework  
 &nbsp;&nbsp;&nbsp;&nbsp;zknodes: /consumers/hdfs_audit_log/eagle.hdfsaudit.consumer/partition_0  
-2. Get total offset of kafka topic using kafka-run-class.sh  
-&nbsp;&nbsp;&nbsp;&nbsp;(bin/kafka-run-class.sh kafka.tools.GetOffsetShell --broker-list xxx --topic xxx--time -1)  
-&nbsp;&nbsp;&nbsp;&nbsp;ssh to host, exec shell and get output  
-&nbsp;&nbsp;&nbsp;&nbsp;A good ssh library under apache license 2.0: [SSHJ](https://github.com/hierynomus/sshj)  
+2. Get total offset of kafka topic using SimpleConsumer API  
 3. Calculate the gap metrics  
-4. Create a EagleServiceMetricReportor instance, register it into MetricManager  
-&nbsp;&nbsp;&nbsp;&nbsp;(EagleServiceMetricReportor receive Metric, convert to GenericMetricEntity and flush  
+4. Create a EagleServiceMetricReport instance, register it into MetricManager  
+&nbsp;&nbsp;&nbsp;&nbsp;(EagleServiceMetricReport receive Metric, convert to GenericMetricEntity and flush  
 &nbsp;&nbsp;&nbsp;&nbsp;Flush may be done at a fixed interval or a threashold metric count reached)  
 5. Send the gap metric to EagleManager  
 
